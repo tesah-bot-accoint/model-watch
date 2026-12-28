@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Model Watch, drawn as a cafe counter with a coffee and a layered drink">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#24140d"/><stop offset="1" stop-color="#472a1b"/></linearGradient>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffd98a" stop-opacity=".38"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".04"/></linearGradient></defs>
+<rect width="1200" height="320" rx="16" fill="url(#wall)"/>
+<path d="M800 0v34" stroke="#140b07" stroke-width="4"/>
+<path d="M766 68L670 262H930L834 68z" fill="url(#glow)"/>
+<circle cx="800" cy="68" r="11" fill="#ffe2a0"/><path d="M762 68a38 34 0 0 1 76 0z" fill="#b5532f"/><path d="M1040 0v14" stroke="#140b07" stroke-width="4"/>
+<path d="M1006 48L910 262H1170L1074 48z" fill="url(#glow)"/>
+<circle cx="1040" cy="48" r="11" fill="#ffe2a0"/><path d="M1002 48a38 34 0 0 1 76 0z" fill="#b5532f"/>
+<path d="M0 262h1200v42a16 16 0 0 1 -16 16h-1168a16 16 0 0 1 -16 -16z" fill="#8a5432"/><path d="M0 262h1200v9h-1200z" fill="#b87a4b"/>
+<g transform="translate(800 262) scale(1)">
+<path d="M-14 -92c-14 -16 14 -24 0 -42M14 -92c-14 -16 14 -24 0 -42" fill="none" stroke="#f3e3cb" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<path d="M48 -62h14a18 18 0 0 1 0 36h-20" fill="none" stroke="#dcc3a0" stroke-width="9"/>
+<path d="M-52 -74h104v26a46 40 0 0 1 -46 40h-12a46 40 0 0 1 -46 -40z" fill="#f3e3cb"/>
+<ellipse cx="0" cy="-74" rx="52" ry="10" fill="#dcc3a0"/><ellipse cx="0" cy="-73" rx="44" ry="7" fill="#4a2817"/>
+<ellipse cx="0" cy="-4" rx="70" ry="7" fill="#dcc3a0"/></g><g transform="translate(1040 262)"><rect x="-44" y="-28" width="88" height="28" fill="#5b3018"/><rect x="-44" y="-56" width="88" height="28" fill="#8a5230"/><rect x="-44" y="-84" width="88" height="28" fill="#c08a58"/><rect x="-44" y="-112" width="88" height="28" fill="#e6c79c"/><rect x="-44" y="-140" width="88" height="28" fill="#f8ead4"/><path d="M-46 -164v156a8 8 0 0 0 8 8h76a8 8 0 0 0 8 -8v-156" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"/><path d="M14 -150l17 -40" stroke="#b5532f" stroke-width="8" stroke-linecap="round"/></g>
+<text x="64" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" fill="#f8ead4">Model Watch</text>
+<text x="66" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" fill="#e9b872">Pull up a chair and watch it think.</text>
+</svg>

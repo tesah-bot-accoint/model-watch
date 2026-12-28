@@ -1,6 +1,10 @@
+<img src="./assets/cafe-banner.svg" alt="Model Watch: a cafe counter with a coffee and a layered drink" width="100%">
+
 # Model Watch
 
 Chat with Gemma 3 and watch it think, one word at a time. Free to run.
+
+Think of it as a seat at the counter of an open kitchen: you see each word being made, not just the finished cup. Take your time.
 
 For every word the model writes, Model Watch shows:
 
@@ -12,7 +16,7 @@ After each reply, a **one-screen replay viewer** (on a phone, its panels stack) 
 
 It only observes. Nothing inside the model is switched off or changed.
 
-## Start here: try the preview
+## ☕ Start here: a free taste (try the preview)
 
 Before installing anything, open the preview. It's the replay viewer loaded with a sample reply, so you can see what Model Watch shows. It runs in any browser, on a phone or a computer, with nothing to install and no account.
 
@@ -23,7 +27,7 @@ The sample's numbers and labels are made up to show the layout. A short guide at
 
 To put the preview on the web, the repo owner turns on GitHub Pages once: **Settings → Pages → Build and deployment → Deploy from a branch → `main`, folder `/docs` → Save**. The address above goes live a minute or two later.
 
-## Free ways to run it
+## 🪑 Pick a table: free ways to run it
 
 | Where | Setup | Model |
 |---|---|---|
@@ -68,7 +72,7 @@ Useful flags: `--step` (Enter for each word), `--delay 0.5`, `--tokens 300` (def
 - **Everything stays on your machine.** The page is served by a small web server on your own computer or Colab session (`--port` picks the port, 8765 by default). Only that browser can reach it unless you change `--host`.
 - **Kaggle can't do this,** because it has no way to open a notebook's web server in a browser tab. There, use `ask()` in the notebook, which shows a smaller live panel.
 
-### Presets
+### The menu: presets
 
 | Preset | Concept layers | Neuronpedia labels | Rough GPU memory |
 |---|---|---|---|
@@ -81,7 +85,7 @@ Useful flags: `--step` (Enter for each word), `--delay 0.5`, `--tokens 300` (def
 
 Memory figures are estimates for bfloat16 weights plus the preset's dictionaries (four 16k-feature ones for Gemma 3, one for Gemma 2, four 32k-feature ones for `qwen3-1.7b`). On a GPU without native bfloat16 (T4 and older), PyTorch emulates it: slower, same answers. float16 is never picked automatically because Gemma can overflow in it.
 
-### Watching a reasoning model
+### The slow brew: watching a reasoning model
 
 The two `qwen3` presets are reasoning models: before answering, they write out their thinking between `<think>` and `</think>`, then give the answer. Model Watch traces every word of both parts, so you can see things like whether the final answer was already the model's top guess partway through its thinking. Qwen models don't need a license click or `HF_TOKEN`.
 
@@ -90,7 +94,7 @@ The two `qwen3` presets are reasoning models: before answering, they write out t
 
 Thinking makes replies long, so these presets allow 1000 tokens per reply by default. Add `--no-thinking` to ask for a direct answer instead.
 
-## How to read it
+## 🫖 Tasting notes: how to read it
 
 - **Concept timeline.** Switch layers with the pills. Early layers track wording and grammar; middle and late layers track topics and intent. Use "Find a concept" to search labels. Tap or click a square in the timeline to jump to that word, light up that concept, and see how strong it was there.
 - **Labels.** Text in the normal color is a Neuronpedia label. Gray "pushes toward" text is computed from the model's own weights and costs nothing. It is usually clearer at later layers.
@@ -158,7 +162,7 @@ Everything has been tested on tiny, randomly built versions of Gemma 2, Gemma 3 
 | GPT-OSS 20B | OpenAI's open-weight model, so the nearest look at an OpenAI-made model. circuit-tracer has a published dictionary for it | Unconfirmed; Model Watch would also need support for that dictionary format |
 | Llama 3.3 70B | Natural Language Autoencoders available on Neuronpedia | No, too large |
 
-## Why it's written in Python
+## 🥐 From the kitchen: why it's written in Python
 
 Not all of it is. The replay viewer (`model_watch/viewer.html`, copied to `docs/index.html`) is a web page written in HTML, CSS and JavaScript, so it runs on any phone or computer. The part that runs the model is Python, for four reasons:
 
@@ -171,7 +175,7 @@ So the work is split. Python runs the model on a GPU and records everything to a
 
 **Could it all run in a browser?** Only partly, for now. Tools such as Transformers.js can run a small model like Gemma 3 1B in a browser, but the ready-made browser versions of the model only hand back the finished words, not each layer's numbers. The concept dictionaries are also large: each one for the 4B model is a few hundred megabytes, and Model Watch uses four, which is too much for most phones. A browser-only version with the 1B model and one dictionary is possible as an experiment, but it would be slow. The practical middle ground is what Model Watch does now: Python does the work on a free GPU, and the web viewer shows the reply forming live (see [Watch it live](#watch-it-live-in-the-full-viewer)).
 
-## Project layout
+## 🗄️ The back room: project layout
 
 ```
 model_watch/
@@ -195,7 +199,7 @@ requirements.txt, pyproject.toml   What to install
 
 Run the tests with `python -m unittest discover -s tests -v`. They run offline. After changing `model_watch/viewer.html`, copy it to `docs/index.html` or `test_preview.py` fails.
 
-## Built on
+## 🤎 Our roasters: built on
 
 - Gemma 3 and Gemma Scope 2 by Google DeepMind: <https://huggingface.co/google/gemma-scope-2>
 - Neuronpedia feature pages and labels: <https://www.neuronpedia.org>
